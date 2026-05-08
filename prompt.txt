@@ -1,0 +1,140 @@
+// ABA DEV SUMMIT 2026 
+
+const conferenceData = {
+  // 1. HERO SECTION
+  hero: {
+    headline: "Aba Dev Summit 2026",
+    subheadline: "Connect. Build. Scale. The South East's premier tech conference for developers, designers & founders.",
+    date: "October 15, 2026",
+    location: "International Conference Center, Aba, Abia State",
+    ctaPrimary: "Reserve Free Ticket",
+    ctaSecondary: "Become a Speaker",
+    stats: [
+      { label: "Attendees", value: "500+" },
+      { label: "Speakers", value: "15+" },
+      { label: "Duration", value: "1 Day" }
+    ]
+  },
+
+  // 2. ABOUT SECTION
+  about: {
+    title: "About The Summit",
+    description: "For the first time, Aba is hosting a one-day conference bringing together the brightest minds in tech across Nigeria. From AI to web3, from startups to open source — we're building the future right here in the South East. Whether you're a student writing your first line of code or a founder scaling your startup, this is your room."
+  },
+
+  // 3. SPEAKERS SECTION
+  speakers: [
+    { name: "Ada Eze", title: "Senior Frontend Engineer", company: "Flutterwave", topic: "React Performance at Scale", image: "https://unsplash.com/photos/woman-portrait" },
+    { name: "Chinedu Okoro", title: "Founder & CTO", company: "PayHouse", topic: "Building Fintech for Africa", image: "https://unsplash.com/photos/man-portrait" },
+    { name: "Sarah Musa", title: "AI Engineer", company: "Microsoft", topic: "Getting Started with AI/ML", image: "https://unsplash.com/photos/woman-portrait-2" },
+    { name: "Emeka Ibe", title: "DevOps Lead", company: "Andela", topic: "Deploying Like a Pro", image: "https://unsplash.com/photos/man-portrait-2" },
+    { name: "Favour Uche", title: "UI/UX Designer", company: "Piggyvest", topic: "Design Systems That Work", image: "https://unsplash.com/photos/woman-portrait-3" },
+    { name: "David Okoro", title: "CTO", company: "Semicolon Africa", topic: "From Idea to Product", image: "https://unsplash.com/photos/man-portrait-3" }
+  ],
+
+  // 4. SCHEDULE SECTION
+  schedule: [
+    { time: "09:00 - 10:00", title: "Registration & Networking", description: "Coffee and connection with fellow developers" },
+    { time: "10:00 - 10:30", title: "Opening Keynote", description: "The Future of Tech in South East Nigeria" },
+    { time: "10:30 - 11:30", title: "Ada Eze", description: "React Performance at Scale" },
+    { time: "11:30 - 12:30", title: "Sarah Musa", description: "Getting Started with AI/ML" },
+    { time: "12:30 - 13:30", title: "Lunch Break", description: "Food + Networking" },
+    { time: "13:30 - 14:30", title: "Chinedu Okoro", description: "Building Fintech for Africa" },
+    { time: "14:30 - 15:30", title: "Emeka Ibe", description: "Deploying Like a Pro" },
+    { time: "15:30 - 16:30", title: "Panel Discussion", description: "Funding Your Startup in Nigeria" },
+    { time: "16:30 - 17:00", title: "Closing & Networking", description: "Wrap up and follow-up announcements" }
+  ],
+
+  // 5. HACKATHON SECTION - NEW
+  hackathon: {
+    title: "24-Hour Mini Hackathon",
+    tagline: "Build something in 24 hours. Win ₦100,000 + mentorship.",
+    description: "Right after the summit, we’re running a 24-hour mini hackathon. Teams of 3-4 will build solutions around 'Tech for Local Business in Aba'. Best project wins cash prize + 3 months mentorship from our speaker lineup.",
+    prize: "₦100,000 Cash Prize + Mentorship",
+    duration: "October 15-16, 2026",
+    cta: "Join The Hackathon"
+  },
+
+  // 6. FOLLOW-UP EVENT SECTION - NEW
+  followUp: {
+    title: "Monthly Dev Meetups",
+    tagline: "The summit doesn't end after one day",
+    description: "We’re launching monthly Aba Dev Meetups starting November 2026. Keep learning, keep building, keep connecting. First 100 summit attendees get free lifetime access.",
+    schedule: "Every last Saturday of the month",
+    location: "Aba Tech Hub, Ogbo Hill",
+    cta: "Join The Community"
+  },
+
+  // 7. VOLUNTEER SECTION - NEW
+  volunteer: {
+    title: "Volunteer With Us",
+    tagline: "Be part of making it happen",
+    description: "We need 20 volunteers for registration, logistics, media, and speaker support. Get free entry + official certificate + networking with speakers.",
+    benefits: [
+      "Free summit entry worth ₦10,000",
+      "Official volunteer certificate",
+      "Direct networking with speakers",
+      "Aba Dev Summit t-shirt"
+    ],
+    cta: "Apply to Volunteer"
+  },
+
+  // 8. WHY ATTEND SECTION
+  whyAttend: [
+    { title: "Learn", description: "Hands-on workshops from industry experts" },
+    { title: "Network", description: "Meet founders, recruiters, and fellow developers" },
+    { title: "Build", description: "Pitch your idea in our mini-hackathon" }
+  ],
+
+  // 9. SPONSORS SECTION
+  sponsors: {
+    gold: ["Paystack", "Flutterwave"],
+    silver: ["Google Developer Groups", "MTN Nigeria"],
+    community: ["DevFest Aba", "GDSC FUTO"]
+  },
+
+  // 10. FAQ SECTION
+  faq: [
+    { question: "Is it really free?", answer: "Yes! We want to make tech accessible to everyone in Aba." },
+    { question: "What should I bring?", answer: "Your laptop, notebook, and lots of energy." },
+    { question: "Can I speak at the event?", answer: "Absolutely. Click 'Become a Speaker' above to apply." },
+    { question: "Is there a hackathon?", answer: "Yes! 24-hour mini hackathon starts right after the summit." }
+  ],
+
+  // 11. FOOTER
+  footer: {
+    contact: "hello@abadevsummit.ng",
+    location: "ICC Aba, Abia State, Nigeria",
+    social: {
+      twitter: "@abadevsummit",
+      instagram: "@abadevsummit",
+      linkedin: "Aba Dev Summit"
+    }
+  }
+};
+
+// DESIGN INSTRUCTIONS
+const designInstructions = `
+Style: Modern, minimal, dark mode with purple #8B5CF6 as accent color
+Font: Inter or Poppins
+Layout: Mobile-first, fully responsive
+Animations: Subtle fade-in on scroll, smooth hover effects
+Color Palette: Background #0F0F0F, Card #1A1A1A, Text #FFFFFF, Secondary Text #A1A1AA
+Sections: Hero -> About -> Speakers -> Schedule -> Hackathon -> Follow-up -> Volunteer -> Why Attend -> Sponsors -> FAQ -> Footer
+`;
+
+// AI PROMPT TO USE
+const aiPrompt = `
+Build me a modern, responsive tech conference landing page using html + Tailwind CSS + css for animations. you can build in different files
+
+Use the conferenceData object above for all content.
+
+Design style: ${designInstructions}
+
+Requirements:
+- Mobile-first responsive design
+- Dark mode with purple accent color #8B5CF6
+- Smooth scroll between sections
+- Interactive speaker cards with hover effects
+- Clean pricing-free CTA buttons
+- Professional corporate aesthetic like Stripe or Vercel

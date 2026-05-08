@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aba Dev Summit 2026 — Connect. Build. Scale.</title>
+  <link rel="shortcut icon"
+    href="https://images.unsplash.com/photo-1766961313713-7b81de92b223?q=80&w=928&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+
+  <!-- 1. Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <!-- 2. Remix Icons (This was the missing full link) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+    integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- 3. Tailwind & Styles -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            purple: { DEFAULT: '#8B5CF6', light: '#A78BFA', dark: '#6D28D9', glow: '#7C3AED' },
+            bg: { DEFAULT: '#0F0F0F', card: '#1A1A1A', elevated: '#222222' },
+            zinc: { 400: '#A1A1AA', 600: '#52525B', 700: '#3F3F46', 800: '#27272A' }
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            mono: ['DM Mono', 'monospace'],
+            body: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+<body class="bg-[#0F0F0F] text-white font-body antialiased overflow-x-hidden">
+
+  <!-- GRID OVERLAY -->
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <!-- NOISE TEXTURE -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav class="fixed top-0 left-0 right-0 z-50 nav-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <span class="font-display font-800 text-lg tracking-tight">
+        <span class="text-white">ABA</span><span class="text-purple-DEFAULT">DEV</span>
+      </span>
+      <div class="hidden md:flex items-center gap-8 text-sm font-mono text-zinc-400">
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#speakers" class="hover:text-white transition-colors">Speakers</a>
+        <a href="#schedule" class="hover:text-white transition-colors">Schedule</a>
+        <a href="#hackathon" class="hover:text-white transition-colors">Hackathon</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </div>
+      <a href="#register" class="btn-primary text-sm px-5 py-2 rounded-md font-display font-700 tracking-wide">Get
+        Ticket</a>
+    </div>
+  </nav>
+
+  <!-- =================== HERO =================== -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-24 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+        <div>
+          <div
+            class="fade-up inline-flex items-center gap-2 border border-zinc-800 bg-zinc-800/40 rounded-full px-4 py-1.5 mb-8 font-mono text-xs text-zinc-400">
+            <span class="w-2 h-2 rounded-full bg-purple-DEFAULT animate-pulse inline-block"></span>
+            October 15, 2026 · Aba, Abia State
+          </div>
+
+          <h1
+            class="fade-up delay-1 font-display font-800 text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem] leading-none tracking-tighter mb-6">
+            <span class="block">Aba</span>
+            <span class="block text-gradient">Dev Summit</span>
+            <span class="block text-white/20 text-stroke text-5xl sm:text-6xl md:text-7xl lg:text-8xl">2026</span>
+          </h1>
+
+          <p
+            class="fade-up delay-2 text-zinc-400 text-lg sm:text-xl max-w-2xl font-body font-300 mb-10 leading-relaxed">
+            Connect. Build. Scale. <span class="text-white">The South East's premier tech conference</span> for
+            developers, designers & founders.
+          </p>
+
+          <div class="fade-up delay-3 flex flex-wrap gap-4 mb-16">
+            <a href="#register" class="btn-primary px-8 py-4 rounded-lg font-display font-700 text-base tracking-wide">
+              Reserve Free Ticket →
+            </a>
+            <a href="#speaker-apply"
+              class="btn-ghost px-8 py-4 rounded-lg font-display font-700 text-base tracking-wide">
+              Become a Speaker
+            </a>
+          </div>
+
+          <div
+            class="fade-up delay-4 flex flex-wrap gap-0 border border-zinc-800 rounded-xl overflow-hidden w-fit bg-zinc-800/20 backdrop-blur">
+            <div class="stat-item px-8 py-5 border-r border-zinc-800">
+              <div class="font-display font-800 text-3xl text-white">500<span class="text-purple-DEFAULT">+</span></div>
+              <div class="font-mono text-xs text-zinc-400 mt-1">Attendees</div>
+            </div>
+            <div class="stat-item px-8 py-5 border-r border-zinc-800">
+              <div class="font-display font-800 text-3xl text-white">15<span class="text-purple-DEFAULT">+</span></div>
+              <div class="font-mono text-xs text-zinc-400 mt-1">Speakers</div>
+            </div>
+            <div class="stat-item px-8 py-5">
+              <div class="font-display font-800 text-3xl text-white">1 <span
+                  class="text-purple-DEFAULT text-xl">Day</span></div>
+              <div class="font-mono text-xs text-zinc-400 mt-1">Duration</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-up delay-5 hidden lg:flex justify-center items-center">
+          <div class="relative w-4/5 aspect-square rotate-3 hover:rotate-0 transition-transform duration-700">
+
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1000&auto=format&fit=crop"
+              alt="Aba Dev Summit"
+              class="relative z-10 w-full h-full object-cover rounded-2xl border border-zinc-800 grayscale hover:grayscale-0 transition-all duration-700" />
+          </div>
+          <div class="absolute -inset-4 bg-purple-500/20 blur-3xl -z-10 rounded-full"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+      <span class="font-mono text-xs text-zinc-400">scroll</span>
+      <div class="w-px h-12 bg-gradient-to-b from-zinc-400 to-transparent scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- =================== ABOUT =================== -->
+  <section id="about" class="py-28 relative">
+    <div class="section-divider" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal">
+          <div class="label-tag mb-4">// about the summit</div>
+          <h2 class="font-display font-800 text-4xl sm:text-5xl leading-tight tracking-tight mb-6">
+            Building the future<br />
+            <span class="text-gradient">from Aba.</span>
+          </h2>
+          <p class="text-zinc-400 text-lg leading-relaxed font-300">
+            For the first time, Aba is hosting a one-day conference bringing together the brightest minds in
+            tech across Nigeria. From AI to web3, from startups to open source — we're building the future
+            right here in the South East.
+          </p>
+          <p class="text-zinc-400 text-lg leading-relaxed font-300 mt-4">
+            Whether you're a <span class="text-white">student writing your first line of code</span> or a
+            <span class="text-white">founder scaling your startup</span>, this is your room.
+          </p>
+        </div>
+
+        <!-- Visual card grid -->
+        <div class="reveal grid grid-cols-2 gap-3">
+          <div class="about-card col-span-2 p-6 rounded-xl bg-[#1A1A1A] border border-zinc-800">
+            <div class="text-purple-DEFAULT font-mono text-xs mb-2">LOCATION</div>
+            <div class="font-display font-700 text-lg">International Conference Center</div>
+            <div class="text-zinc-400 font-mono text-sm mt-1">Aba, Abia State, Nigeria</div>
+          </div>
+          <div class="about-card p-6 rounded-xl bg-[#1A1A1A] border border-zinc-800">
+            <div class="text-purple-DEFAULT font-mono text-xs mb-2">DATE</div>
+            <div class="font-display font-700 text-2xl">Oct 15</div>
+            <div class="text-zinc-400 font-mono text-sm">2026</div>
+          </div>
+          <div class="about-card p-6 rounded-xl bg-[#1A1A1A] border border-zinc-800">
+            <div class="text-purple-DEFAULT font-mono text-xs mb-2">ADMISSION</div>
+            <div class="font-display font-700 text-2xl">Free</div>
+            <div class="text-zinc-400 font-mono text-sm">100% gratis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== SPEAKERS =================== -->
+  <!-- =================== SPEAKERS =================== -->
+  <section id="speakers" class="py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-16 gap-4">
+        <div class="reveal">
+          <div class="label-tag mb-4">// lineup</div>
+          <h2 class="font-display font-800 text-4xl sm:text-5xl tracking-tight">
+            The Speakers
+          </h2>
+        </div>
+        <p class="reveal text-zinc-400 font-mono text-sm max-w-xs text-right hidden sm:block">
+          Engineers & founders from Africa's top tech companies
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Speaker card 1 -->
+        <div class="speaker-card reveal group">
+          <div class="speaker-avatar">
+            <img class="speaker-img"
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&fm=jpg&crop=faces&fit=crop&h=300&w=600"
+              alt="Ada Eze" />
+            <div class="speaker-glow"></div>
+          </div>
+          <div class="speaker-info p-6">
+            <div class="font-mono text-purple-DEFAULT text-xs mb-3 opacity-80">React Performance at Scale</div>
+            <h3 class="font-display font-700 text-xl mb-1">Ada Eze</h3>
+            <p class="text-zinc-400 text-sm font-body">Senior Frontend Engineer</p>
+            <p class="text-zinc-600 text-sm font-mono mt-1">Flutterwave</p>
+          </div>
+        </div>
+
+        <!-- Speaker card 2 -->
+        <div class="speaker-card reveal delay-1 group">
+          <div class="speaker-avatar">
+            <img class="speaker-img"
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&fm=jpg&crop=faces&fit=crop&h=300&w=600"
+              alt="Chinedu Okoro" />
+            <div class="speaker-glow"></div>
+          </div>
+          <div class="speaker-info p-6">
+            <div class="font-mono text-purple-DEFAULT text-xs mb-3 opacity-80">Building Fintech for Africa</div>
+            <h3 class="font-display font-700 text-xl mb-1">Chinedu Okoro</h3>
+            <p class="text-zinc-400 text-sm">Founder & CTO</p>
+            <p class="text-zinc-600 text-sm font-mono mt-1">PayHouse</p>
+          </div>
+        </div>
+
+        <!-- Speaker card 3 -->
+        <div class="speaker-card reveal delay-2 group">
+          <div class="speaker-avatar">
+            <img class="speaker-img"
+              src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&fm=jpg&crop=faces&fit=crop&h=300&w=600"
+              alt="Sarah Musa" />
+            <div class="speaker-glow"></div>
+          </div>
+          <div class="speaker-info p-6">
+            <div class="font-mono text-purple-DEFAULT text-xs mb-3 opacity-80">Getting Started with AI/ML</div>
+            <h3 class="font-display font-700 text-xl mb-1">Sarah Musa</h3>
+            <p class="text-zinc-400 text-sm">AI Engineer</p>
+            <p class="text-zinc-600 text-sm font-mono mt-1">Microsoft</p>
+          </div>
+        </div>
+
+        <!-- Speaker card 4 -->
+        <div class="speaker-card reveal group">
+          <div class="speaker-avatar">
+            <img class="speaker-img"
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&fm=jpg&crop=faces&fit=crop&h=300&facepad=4&w=600"
+              alt="Emeka Ibe" />
+            <div class="speaker-glow"></div>
+          </div>
+          <div class="speaker-info p-6">
+            <div class="font-mono text-purple-DEFAULT text-xs mb-3 opacity-80">Deploying Like a Pro</div>
+            <h3 class="font-display font-700 text-xl mb-1">Emeka Ibe</h3>
+            <p class="text-zinc-400 text-sm">DevOps Lead</p>
+            <p class="text-zinc-600 text-sm font-mono mt-1">Andela</p>
+          </div>
+        </div>
+
+        <!-- Speaker card 5 -->
+        <div class="speaker-card reveal delay-1 group">
+          <div class="speaker-avatar">
+            <img class="speaker-img"
+              src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&fm=jpg&crop=faces&fit=crop&h=300&w=600"
+              alt="Favour Uche" />
+            <div class="speaker-glow"></div>
+          </div>
+          <div class="speaker-info p-6">
+            <div class="font-mono text-purple-DEFAULT text-xs mb-3 opacity-80">Design Systems That Work</div>
+            <h3 class="font-display font-700 text-xl mb-1">Favour Uche</h3>
+            <p class="text-zinc-400 text-sm">UI/UX Designer</p>
+            <p class="text-zinc-600 text-sm font-mono mt-1">Piggyvest</p>
+          </div>
+        </div>
+
+        <!-- Speaker card 6 -->
+        <div class="speaker-card reveal delay-2 group">
+          <div class="speaker-avatar">
+            <img class="speaker-img"
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&fm=jpg&crop=faces&fit=crop&h=300&w=600"
+              alt="David Okoro" />
+            <div class="speaker-glow"></div>
+          </div>
+          <div class="speaker-info p-6">
+            <div class="font-mono text-purple-DEFAULT text-xs mb-3 opacity-80">From Idea to Product</div>
+            <h3 class="font-display font-700 text-xl mb-1">David Okoro</h3>
+            <p class="text-zinc-400 text-sm">CTO</p>
+            <p class="text-zinc-600 text-sm font-mono mt-1">Semicolon Africa</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Become a speaker CTA -->
+      <div id="speaker-apply"
+        class="reveal mt-10 border border-dashed border-zinc-700 rounded-xl p-8 text-center hover:border-purple-DEFAULT transition-colors group">
+        <div class="font-mono text-xs text-zinc-500 mb-3">+ MORE SPEAKERS TBA</div>
+        <p class="text-zinc-300 font-body mb-4">Got something worth saying? We want to hear it.</p>
+        <a href="mailto:hello@abadevsummit.ng"
+          class="btn-outline inline-flex items-center gap-2 px-6 py-3 rounded-lg font-display font-700 text-sm">
+          Apply to Speak →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== SCHEDULE =================== -->
+  <section id="schedule" class="py-28 relative bg-[#111111]">
+    <div class="section-divider" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal mb-16">
+        <div class="label-tag mb-4">// agenda</div>
+        <h2 class="font-display font-800 text-4xl sm:text-5xl tracking-tight">
+          Day Schedule
+        </h2>
+        <p class="text-zinc-400 mt-3 font-mono text-sm">October 15, 2026 · Aba, Nigeria</p>
+      </div>
+
+      <div class="relative">
+        <!-- Timeline line -->
+        <div
+          class="hidden lg:block absolute left-[11.5rem] top-0 bottom-0 w-px bg-gradient-to-b from-purple-DEFAULT via-zinc-700 to-transparent">
+        </div>
+
+        <div class="space-y-3">
+
+          <div class="schedule-item reveal group flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-0">
+            <div class="lg:w-44 lg:text-right lg:pr-8">
+              <span class="font-mono text-xs text-zinc-500">09:00 – 10:00</span>
+            </div>
+            <div class="hidden lg:flex items-center justify-center w-6 mx-4">
+              <div
+                class="w-2.5 h-2.5 rounded-full bg-zinc-700 border-2 border-zinc-600 group-hover:bg-purple-DEFAULT group-hover:border-purple-DEFAULT transition-colors z-10">
+              </div>
+            </div>
+            <div
+              class="schedule-card flex-1 p-5 rounded-xl bg-[#1A1A1A] border border-zinc-800 group-hover:border-zinc-700 transition-colors">
+              <div class="font-display font-700 text-base">Registration & Networking</div>
+              <div class="text-zinc-400 text-sm mt-1 font-body">Coffee and connection with fellow
+                developers</div>
+            </div>
+          </div>
+
+          <div class="schedule-item reveal delay-1 group flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-0">
+            <div class="lg:w-44 lg:text-right lg:pr-8">
+              <span class="font-mono text-xs text-zinc-500">10:00 – 10:30</span>
+            </div>
+            <div class="hidden lg:flex items-center justify-center w-6 mx-4">
+              <div class="w-2.5 h-2.5 rounded-full bg-purple-DEFAULT border-2 border-purple-glow z-10 glow-dot">
+              </div>
+            </div>
+            <div
+              class="schedule-card flex-1 p-5 rounded-xl bg-[#1A1A1A] border border-purple-DEFAULT/30 group-hover:border-purple-DEFAULT transition-colors">
+              <div class="flex items-center gap-2">
+                <div class="font-display font-700 text-base">Opening Keynote</div>
+                <span
+                  class="font-mono text-xs bg-purple-DEFAULT/20 text-purple-light px-2 py-0.5 rounded-full">Keynote</span>
+              </div>
+              <div class="text-zinc-400 text-sm mt-1">The Future of Tech in South East Nigeria</div>
+            </div>
+          </div>
+
+          <!-- Ada Eze -->
+          <div class="schedule-item reveal group flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-0">
+            <div class="lg:w-44 lg:text-right lg:pr-8">
+              <span class="font-mono text-xs text-zinc-500">10:30 – 11:30</span>
+            </div>
+            <div class="hidden lg:flex items-center justify-center w-6 mx-4">
+              <div
+                class="w-2.5 h-2.5 rounded-full bg-zinc-700 border-2 border-zinc-600 group-hover:bg-purple-DEFAULT transition-colors z-10">
+              </div>
+            </div>
+            <div
+              class="schedule-card flex-1 p-5 rounded-xl bg-[#1A1A1A] border border-zinc-800 group-hover:border-zinc-700 transition-colors flex justify-between items-start">
+              <div>
+                <div class="font-display font-700 text-base">React Performance at Scale</div>
+                <div class="text-zinc-400 text-sm mt-1">Ada Eze · Flutterwave</div>
+              </div>
+              <span class="font-mono text-xs bg-zinc-800 text-zinc-400 px-2 py-1 rounded hidden sm:block">Talk</span>
+            </div>
+          </div>
+
+          <!-- Sarah Musa -->
+          <div class="schedule-item reveal group flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-0">
+            <div class="lg:w-44 lg:text-right lg:pr-8">
+              <span class="font-mono text-xs text-zinc-500">11:30 – 12:30</span>
+            </div>
+            <div class="hidden lg:flex items-center justify-center w-6 mx-4">
+              <div
+                class="w-2.5 h-2.5 rounded-full bg-zinc-700 border-2 border-zinc-600 group-hover:bg-purple-DEFAULT transition-colors z-10">
+              </div>
+            </div>
+            <div
+              class="schedule-card flex-1 p-5 rounded-xl bg-[#1A1A1A] border border-zinc-800 group-hover:border-zinc-700 transition-colors flex justify-between items-start">
+              <div>
+                <div class="font-display font-700 text-base">Getting Started with AI/ML</div>
+                <div class="text-zinc-400 text-sm mt-1">Sarah Musa · Microsoft</div>
+              </div>
+              <span class="font-mono text-xs bg-zinc-800 text-zinc-400 px-2 py-1 rounded hidden sm:block">Talk</span>
+            </div>
+          </div>
+
+          <!-- Lunch -->
+          <div class="schedule-item reveal group flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-0">
+            <div class="lg:w-44 lg:text-right lg:pr-8">
+              <span class="font-mono text-xs text-zinc-500">12:30 – 13:30</span>
+            </div>
+            <div class="hidden lg:flex items-center justify-center w-6 mx-4">
+              <div class="w-2.5 h-2.5 rounded-full bg-zinc-600 border-2 border-zinc-500 z-10"></div>
+            </div>
+            <div
+              class="schedule-card flex-1 p-5 rounded-xl bg-zinc-800/40 border border-zinc-800 flex justify-between items-start">
+              <div>
+                <div class="font-display font-700 text-base text-zinc-300">Lunch Break</div>
+                <div class="text-zinc-500 text-sm mt-1">Food + Networking</div>
+              </div>
+              <span class="font-mono text-xs bg-zinc-800 text-zinc-500 px-2 py-1 rounded hidden sm:block">Break</span>
+            </div>
+          </div>
+
+          <!-- Chinedu -->
+          <div class="schedule-item reveal group flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-0">
+            <div class="lg:w-44 lg:text-right lg:pr-8">
+              <span class="font-mono text-xs text-zinc-500">13:30 – 14:30</span>
+            </div>
+            <div class="hidden lg:flex items-center justify-center w-6 mx-4">
+              <div
+                class="w-2.5 h-2.5 rounded-full bg-zinc-700 border-2 border-zinc-600 group-hover:bg-purple-DEFAULT transition-colors z-10">
+              </div>
+            </div>
+            <div
+              class="schedule-card flex-1 p-5 rounded-xl bg-[#1A1A1A] border border-zinc-800 group-hover:border-zinc-700 transition-colors flex justify-between items-start">
+              <div>
+                <div class="font-display font-700 text-base">Building Fintech for Africa</div>
+                <div class="text-zinc-400 text-sm mt-1">Chinedu Okoro · PayHouse</div>
+              </div>
+              <span class="font-mono text-xs bg-zinc-800 text-zinc-400 px-2 py-1 rounded hidden sm:block">Talk</span>
+            </div>
+          </div>
+
+          <!-- Emeka -->
+          <div class="schedule-item reveal group flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-0">
+            <div class="lg:w-44 lg:text-right lg:pr-8">
+              <span class="font-mono text-xs text-zinc-500">14:30 – 15:30</span>
+            </div>
+            <div class="hidden lg:flex items-center justify-center w-6 mx-4">
+              <div
+                class="w-2.5 h-2.5 rounded-full bg-zinc-700 border-2 border-zinc-600 group-hover:bg-purple-DEFAULT transition-colors z-10">
+              </div>
+            </div>
+            <div
+              class="schedule-card flex-1 p-5 rounded-xl bg-[#1A1A1A] border border-zinc-800 group-hover:border-zinc-700 transition-colors flex justify-between items-start">
+              <div>
+                <div class="font-display font-700 text-base">Deploying Like a Pro</div>
+                <div class="text-zinc-400 text-sm mt-1">Emeka Ibe · Andela</div>
+              </div>
+              <span class="font-mono text-xs bg-zinc-800 text-zinc-400 px-2 py-1 rounded hidden sm:block">Talk</span>
+            </div>
+          </div>
+
+          <!-- Panel -->
+          <div class="schedule-item reveal group flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-0">
+            <div class="lg:w-44 lg:text-right lg:pr-8">
+              <span class="font-mono text-xs text-zinc-500">15:30 – 16:30</span>
+            </div>
+            <div class="hidden lg:flex items-center justify-center w-6 mx-4">
+              <div class="w-2.5 h-2.5 rounded-full bg-purple-DEFAULT border-2 border-purple-glow z-10 glow-dot">
+              </div>
+            </div>
+            <div
+              class="schedule-card flex-1 p-5 rounded-xl bg-[#1A1A1A] border border-purple-DEFAULT/30 group-hover:border-purple-DEFAULT transition-colors flex justify-between items-start">
+              <div>
+                <div class="font-display font-700 text-base">Panel Discussion</div>
+                <div class="text-zinc-400 text-sm mt-1">Funding Your Startup in Nigeria</div>
+              </div>
+              <span
+                class="font-mono text-xs bg-purple-DEFAULT/20 text-purple-light px-2 py-1 rounded hidden sm:block">Panel</span>
+            </div>
+          </div>
+
+          <!-- Closing -->
+          <div class="schedule-item reveal group flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-0">
+            <div class="lg:w-44 lg:text-right lg:pr-8">
+              <span class="font-mono text-xs text-zinc-500">16:30 – 17:00</span>
+            </div>
+            <div class="hidden lg:flex items-center justify-center w-6 mx-4">
+              <div class="w-2.5 h-2.5 rounded-full bg-zinc-700 border-2 border-zinc-600 z-10"></div>
+            </div>
+            <div
+              class="schedule-card flex-1 p-5 rounded-xl bg-[#1A1A1A] border border-zinc-800 flex justify-between items-start">
+              <div>
+                <div class="font-display font-700 text-base text-zinc-300">Closing & Networking</div>
+                <div class="text-zinc-400 text-sm mt-1">Wrap up and follow-up announcements</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== HACKATHON =================== -->
+  <section id="hackathon" class="py-28 relative overflow-hidden">
+    <div class="hackathon-bg" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <div class="label-tag mb-4">// hackathon</div>
+          <h2 class="font-display font-800 text-4xl sm:text-5xl tracking-tight mb-6">
+            24-Hour Mini<br /><span class="text-gradient">Hackathon</span>
+          </h2>
+          <p class="text-zinc-400 text-lg leading-relaxed mb-8 font-300">
+            Right after the summit, we're running a 24-hour mini hackathon. Teams of 3–4 will build
+            solutions around <span class="text-white font-500">'Tech for Local Business in Aba'</span>. Best
+            project wins cash prize + 3 months mentorship from our speaker lineup.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#register" class="btn-primary px-8 py-4 rounded-lg font-display font-700 text-base">
+              Join The Hackathon →
+            </a>
+          </div>
+        </div>
+        <div class="reveal">
+          <div
+            class="prize-card p-8 rounded-2xl border border-purple-DEFAULT/40 bg-purple-DEFAULT/5 relative overflow-hidden">
+            <div class="prize-glow" aria-hidden="true"></div>
+            <div class="relative z-10">
+              <div class="font-mono text-purple-light text-xs mb-4">GRAND PRIZE</div>
+              <div class="font-display font-800 text-5xl text-white mb-2">₦100,000</div>
+              <div class="font-mono text-zinc-400 text-sm mb-8">Cash Prize + Mentorship</div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 text-sm font-body">
+                  <div class="w-1.5 h-1.5 rounded-full bg-purple-DEFAULT flex-shrink-0"></div>
+                  <span class="text-zinc-300">October 15–16, 2026</span>
+                </div>
+                <div class="flex items-center gap-3 text-sm font-body">
+                  <div class="w-1.5 h-1.5 rounded-full bg-purple-DEFAULT flex-shrink-0"></div>
+                  <span class="text-zinc-300">Teams of 3–4 developers</span>
+                </div>
+                <div class="flex items-center gap-3 text-sm font-body">
+                  <div class="w-1.5 h-1.5 rounded-full bg-purple-DEFAULT flex-shrink-0"></div>
+                  <span class="text-zinc-300">Theme: Tech for Local Business</span>
+                </div>
+                <div class="flex items-center gap-3 text-sm font-body">
+                  <div class="w-1.5 h-1.5 rounded-full bg-purple-DEFAULT flex-shrink-0"></div>
+                  <span class="text-zinc-300">3 months mentorship from speakers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== WHY ATTEND =================== -->
+  <section id="why" class="py-28 bg-[#111111]">
+    <div class="section-divider" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center mb-16">
+        <div class="label-tag mb-4 justify-center">// why attend</div>
+        <h2 class="font-display font-800 text-4xl sm:text-5xl tracking-tight">
+          Your room. Your moment.
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div
+          class="reveal why-card p-8 rounded-2xl bg-[#1A1A1A] border border-zinc-800 group hover:border-purple-DEFAULT/50 transition-all duration-300">
+          <div
+            class="why-icon mb-6 w-12 h-12 rounded-xl bg-purple-DEFAULT/10 border border-purple-DEFAULT/30 flex items-center justify-center text-xl group-hover:bg-purple-DEFAULT/20 transition-colors">
+            <i class="ri-book-shelf-line"></i>
+          </div>
+          <h3 class="font-display font-700 text-2xl mb-3">Learn</h3>
+          <p class="text-zinc-400 leading-relaxed font-300">Hands-on workshops and talks from industry experts
+            building Africa's top products.</p>
+        </div>
+        <div
+          class="reveal delay-1 why-card p-8 rounded-2xl bg-[#1A1A1A] border border-zinc-800 group hover:border-purple-DEFAULT/50 transition-all duration-300">
+          <div
+            class="why-icon mb-6 w-12 h-12 rounded-xl bg-purple-DEFAULT/10 border border-purple-DEFAULT/30 flex items-center justify-center text-xl group-hover:bg-purple-DEFAULT/20 transition-colors">
+            <i class="ri-shake-hands-line"></i>
+          </div>
+          <h3 class="font-display font-700 text-2xl mb-3">Network</h3>
+          <p class="text-zinc-400 leading-relaxed font-300">Meet founders, recruiters, and fellow developers
+            from across South East Nigeria and beyond.</p>
+        </div>
+        <div
+          class="reveal delay-2 why-card p-8 rounded-2xl bg-[#1A1A1A] border border-zinc-800 group hover:border-purple-DEFAULT/50 transition-all duration-300">
+          <div
+            class="why-icon mb-6 w-12 h-12 rounded-xl bg-purple-DEFAULT/10 border border-purple-DEFAULT/30 flex items-center justify-center text-xl group-hover:bg-purple-DEFAULT/20 transition-colors">
+            <i class="ri-rocket-line"></i>
+          </div>
+          <h3 class="font-display font-700 text-2xl mb-3">Build</h3>
+          <p class="text-zinc-400 leading-relaxed font-300">Pitch your idea in our mini-hackathon and compete
+            for ₦100,000 in prizes and mentorship.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== FOLLOW-UP MEETUPS =================== -->
+  <section id="meetups" class="py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        class="reveal followup-card rounded-2xl p-8 md:p-12 border border-zinc-800 bg-[#1A1A1A] relative overflow-hidden">
+        <div class="followup-accent" aria-hidden="true"></div>
+        <div class="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <div class="label-tag mb-4">// beyond the summit</div>
+            <h2 class="font-display font-800 text-3xl sm:text-4xl tracking-tight mb-4">
+              Monthly Dev<br /><span class="text-gradient">Meetups</span>
+            </h2>
+            <p class="text-zinc-400 leading-relaxed mb-4 font-300">
+              We're launching monthly Aba Dev Meetups starting November 2026. Keep learning, keep
+              building, keep connecting.
+            </p>
+            <p class="text-white font-body font-500 text-sm">First 100 summit attendees get free lifetime
+              access.</p>
+          </div>
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-[#0F0F0F] border border-zinc-800">
+              <div class="font-mono text-purple-DEFAULT text-xs mb-1">SCHEDULE</div>
+              <div class="font-display font-600 text-base">Every Last Saturday</div>
+              <div class="text-zinc-400 text-sm font-mono">of the month</div>
+            </div>
+            <div class="p-4 rounded-xl bg-[#0F0F0F] border border-zinc-800">
+              <div class="font-mono text-purple-DEFAULT text-xs mb-1">LOCATION</div>
+              <div class="font-display font-600 text-base">Aba Tech Hub</div>
+              <div class="text-zinc-400 text-sm font-mono">Ogbo Hill, Aba</div>
+            </div>
+            <a href="#register"
+              class="btn-outline w-full text-center py-3 rounded-lg font-display font-700 text-sm block">
+              Join The Community →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== VOLUNTEER =================== -->
+  <section id="volunteer" class="py-28 bg-[#111111]">
+    <div class="section-divider" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <div class="reveal">
+          <div class="label-tag mb-4">// volunteer</div>
+          <h2 class="font-display font-800 text-4xl sm:text-5xl tracking-tight mb-6">
+            Be Part of<br /><span class="text-gradient">Making It Happen</span>
+          </h2>
+          <p class="text-zinc-400 text-lg leading-relaxed mb-8 font-300">
+            We need 20 volunteers for registration, logistics, media, and speaker support. Get free entry +
+            official certificate + networking with speakers.
+          </p>
+          <a href="mailto:hello@abadevsummit.ng"
+            class="btn-primary px-8 py-4 rounded-lg font-display font-700 text-base inline-block">
+            Apply to Volunteer →
+          </a>
+        </div>
+        <div class="reveal space-y-3">
+          <div
+            class="volunteer-benefit flex items-center gap-4 p-4 rounded-xl bg-[#1A1A1A] border border-zinc-800 hover:border-purple-DEFAULT/50 transition-colors">
+            <div
+              class="w-10 h-10 rounded-lg bg-purple-DEFAULT/10 border border-purple-DEFAULT/20 flex items-center justify-center text-base flex-shrink-0">
+              <i class="ri-ticket-2-line text-white"></i>
+            </div>
+            <div>
+              <div class="font-display font-600 text-sm">Free summit entry worth ₦10,000</div>
+            </div>
+          </div>
+          <div
+            class="volunteer-benefit flex items-center gap-4 p-4 rounded-xl bg-[#1A1A1A] border border-zinc-800 hover:border-purple-DEFAULT/50 transition-colors">
+            <div
+              class="w-10 h-10 rounded-lg bg-purple-DEFAULT/10 border border-purple-DEFAULT/20 flex items-center justify-center text-base flex-shrink-0">
+              <i class="ri-medal-line text-white text-xl"></i>
+            </div>
+            <div>
+              <div class="font-display font-600 text-sm">Official volunteer certificate</div>
+            </div>
+          </div>
+          <div
+            class="volunteer-benefit flex items-center gap-4 p-4 rounded-xl bg-[#1A1A1A] border border-zinc-800 hover:border-purple-DEFAULT/50 transition-colors">
+            <div
+              class="w-10 h-10 rounded-lg bg-purple-DEFAULT/10 border border-purple-DEFAULT/20 flex items-center justify-center text-base flex-shrink-0">
+              <i class="ri-shake-hands-line text-white text-xl"></i>
+            </div>
+            <div>
+              <div class="font-display font-600 text-sm">Direct networking with speakers</div>
+            </div>
+          </div>
+          <div
+            class="volunteer-benefit flex items-center gap-4 p-4 rounded-xl bg-[#1A1A1A] border border-zinc-800 hover:border-purple-DEFAULT/50 transition-colors">
+            <div
+              class="w-10 h-10 rounded-lg bg-purple-DEFAULT/10 border border-purple-DEFAULT/20 flex items-center justify-center text-base flex-shrink-0">
+              <i class="ri-t-shirt-line text-white text-xl"></i>
+            </div>
+            <div>
+              <div class="font-display font-600 text-sm">Aba Dev Summit t-shirt</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== SPONSORS =================== -->
+  <section id="sponsors" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center mb-14">
+        <div class="label-tag mb-4 justify-center">// sponsors</div>
+        <h2 class="font-display font-800 text-3xl sm:text-4xl tracking-tight">Backed by the Best</h2>
+      </div>
+
+      <div class="reveal space-y-10">
+        <div>
+          <div class="font-mono text-xs text-zinc-500 text-center mb-6">GOLD SPONSORS</div>
+          <div class="flex flex-wrap justify-center gap-4">
+            <div class="sponsor-badge gold px-8 py-4 rounded-xl border font-display font-700 text-lg">
+              Paystack</div>
+            <div class="sponsor-badge gold px-8 py-4 rounded-xl border font-display font-700 text-lg">
+              Flutterwave</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-mono text-xs text-zinc-500 text-center mb-6">SILVER SPONSORS</div>
+          <div class="flex flex-wrap justify-center gap-4">
+            <div class="sponsor-badge silver px-6 py-3 rounded-xl border font-display font-600">Google
+              Developer Groups</div>
+            <div class="sponsor-badge silver px-6 py-3 rounded-xl border font-display font-600">MTN Nigeria
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-mono text-xs text-zinc-500 text-center mb-6">COMMUNITY PARTNERS</div>
+          <div class="flex flex-wrap justify-center gap-4">
+            <div class="sponsor-badge community px-5 py-2.5 rounded-xl border font-display font-500 text-sm">
+              DevFest Aba</div>
+            <div class="sponsor-badge community px-5 py-2.5 rounded-xl border font-display font-500 text-sm">
+              GDSC FUTO</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== FAQ =================== -->
+  <section id="faq" class="py-28 bg-[#111111]">
+    <div class="section-divider" aria-hidden="true"></div>
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center mb-16">
+        <div class="label-tag mb-4 justify-center">// faq</div>
+        <h2 class="font-display font-800 text-4xl sm:text-5xl tracking-tight">Quick Answers</h2>
+      </div>
+
+      <div class="space-y-3" id="faq-list">
+
+        <div class="faq-item reveal rounded-xl bg-[#1A1A1A] border border-zinc-800 overflow-hidden">
+          <button class="faq-btn w-full flex justify-between items-center p-6 text-left" onclick="toggleFaq(this)">
+            <span class="font-display font-600 text-base">Is it really free?</span>
+            <span class="faq-icon font-mono text-purple-DEFAULT text-xl flex-shrink-0 ml-4">+</span>
+          </button>
+          <div class="faq-body px-6 pb-6 hidden text-zinc-400 font-body font-300">
+            Yes! We want to make tech accessible to everyone in Aba.
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-1 rounded-xl bg-[#1A1A1A] border border-zinc-800 overflow-hidden">
+          <button class="faq-btn w-full flex justify-between items-center p-6 text-left" onclick="toggleFaq(this)">
+            <span class="font-display font-600 text-base">What should I bring?</span>
+            <span class="faq-icon font-mono text-purple-DEFAULT text-xl flex-shrink-0 ml-4">+</span>
+          </button>
+          <div class="faq-body px-6 pb-6 hidden text-zinc-400 font-body font-300">
+            Your laptop, notebook, and lots of energy.
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-2 rounded-xl bg-[#1A1A1A] border border-zinc-800 overflow-hidden">
+          <button class="faq-btn w-full flex justify-between items-center p-6 text-left" onclick="toggleFaq(this)">
+            <span class="font-display font-600 text-base">Can I speak at the event?</span>
+            <span class="faq-icon font-mono text-purple-DEFAULT text-xl flex-shrink-0 ml-4">+</span>
+          </button>
+          <div class="faq-body px-6 pb-6 hidden text-zinc-400 font-body font-300">
+            Absolutely. Click 'Become a Speaker' above or email us at hello@abadevsummit.ng to apply.
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-3 rounded-xl bg-[#1A1A1A] border border-zinc-800 overflow-hidden">
+          <button class="faq-btn w-full flex justify-between items-center p-6 text-left" onclick="toggleFaq(this)">
+            <span class="font-display font-600 text-base">Is there a hackathon?</span>
+            <span class="faq-icon font-mono text-purple-DEFAULT text-xl flex-shrink-0 ml-4">+</span>
+          </button>
+          <div class="faq-body px-6 pb-6 hidden text-zinc-400 font-body font-300">
+            Yes! 24-hour mini hackathon starts right after the summit on October 15–16, 2026.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== CTA REGISTER =================== -->
+  <section id="register" class="py-28 relative overflow-hidden">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <div class="reveal">
+        <div class="label-tag mb-6 justify-center">// register now · free</div>
+        <h2 class="font-display font-800 text-5xl sm:text-6xl md:text-7xl tracking-tighter mb-6 leading-none">
+          Your seat is<br /><span class="text-gradient">waiting.</span>
+        </h2>
+        <p class="text-zinc-400 text-xl mb-10 font-300 max-w-xl mx-auto">
+          October 15, 2026. International Conference Center, Aba. 500+ developers. Free entry.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a href="mailto:hello@abadevsummit.ng"
+            class="btn-primary px-10 py-5 rounded-lg font-display font-700 text-lg">
+            Reserve Free Ticket →
+          </a>
+        </div>
+        <p class="text-zinc-600 font-mono text-xs mt-6">No payment. No credit card. Just show up.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== FOOTER =================== -->
+  <footer class="border-t border-zinc-800 py-12 bg-[#0A0A0A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div class="lg:col-span-2">
+          <div class="font-display font-800 text-2xl mb-3">
+            <span class="text-white">ABA</span><span class="text-purple-DEFAULT">DEV</span>
+            <span class="text-zinc-600 font-300 text-lg ml-2">Summit</span>
+          </div>
+          <p class="text-zinc-500 font-body font-300 text-sm max-w-xs leading-relaxed">
+            The South East's premier tech conference. Building the future from Aba.
+          </p>
+        </div>
+        <div>
+          <div class="font-mono text-xs text-zinc-500 mb-4">CONTACT</div>
+          <a href="mailto:hello@abadevsummit.ng"
+            class="text-zinc-400 hover:text-white transition-colors text-sm font-mono block mb-2">hello@abadevsummit.ng</a>
+          <p class="text-zinc-500 text-sm font-mono">ICC Aba, Abia State</p>
+        </div>
+        <div>
+          <div class="font-mono text-xs text-zinc-500 mb-4">SOCIAL</div>
+          <div class="space-y-2">
+            <p class="text-zinc-400 text-sm font-mono hover:text-white transition-colors cursor-pointer">
+              @abadevsummit</p>
+            <p class="text-zinc-400 text-sm font-mono hover:text-white transition-colors cursor-pointer">
+              Twitter / X</p>
+            <p class="text-zinc-400 text-sm font-mono hover:text-white transition-colors cursor-pointer">
+              Instagram</p>
+            <p class="text-zinc-400 text-sm font-mono hover:text-white transition-colors cursor-pointer">
+              LinkedIn</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-zinc-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="font-mono text-xs text-zinc-600">© 2026 Aba Dev Summit. Made with <i
+            class="ri-poker-hearts-fill text-purple"></i> in Aba.</p>
+        <p class="font-mono text-xs text-zinc-600">October 15, 2026 · Aba, Nigeria</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
